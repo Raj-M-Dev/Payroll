@@ -15,9 +15,11 @@ type EmployeIN interface {
 	//	deleteEmployee() error
 }
 
+// this is hander to receive the requests
 func hander() {
 	server := gin.Default()
 	//server.GET("/employees", getEmployes)
+	//service to get employees
 	server.GET("/test", getTest)
 	server.Run(":8080")
 }
