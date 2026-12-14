@@ -21,6 +21,7 @@ func hander() {
 	//server.GET("/employees", getEmployes)
 	//service to get employees
 	server.GET("/test", getTest)
+	server.GET("/get_employee", getEmployee)
 	server.Run(":8080")
 }
 func main() {
@@ -58,5 +59,13 @@ func addEmployee(e *model.Employee) error {
 func getTest(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Hello World",
+	})
+}
+func getEmployee(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{
+		"Name":        "Ravi",
+		"Designation": "Manager",
+		"Department":  "IT",
+		"Salary":      "25000",
 	})
 }
