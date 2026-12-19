@@ -21,13 +21,18 @@ func hander() {
 	//server.GET("/employees", getEmployes)
 	//service to get employees
 	server.GET("/test", getTest)
-	server.GET("/get_employee", getEmployee)
+	server.GET("/get_employee", getEmployes)
 	server.GET("/post_employee", postEmployee)
 	server.Run(":8080")
 }
 func main() {
-	hander()
 	emp := model.Employee{}
+	emp.Name = "Suresh"
+	emp.Age = 34
+	emp.Gender = "Male"
+	emp.Role = model.Role{Id: "002", Name: "HR"}
+	hander()
+
 	err := addEmployee(&emp)
 	if err != nil {
 		fmt.Println("Error adding employee:", err)
@@ -42,20 +47,27 @@ func addEmployee(e *model.Employee) error {
 	e.Role = model.Role{Id: "001", Name: "Manager"}
 	employees = append(employees, *e)
 	fmt.Println(employees)
+
 	return nil
 }
 
-// func getEmployes(c *gin.Context, e *model.Employee) {
+func getEmployes(c *gin.Context) {
+	employees := []model.Employee{}
+	emp := model.Employee{}
+	emp.Name = "Suresh"
+	emp.Age = 34
+	emp.Gender = "Male"
+	emp.Role = model.Role{Id: "002", Name: "HR"}
+	employees = append(employees, emp)
+	emp.Name = "Gowtham"
+	emp.Age = 32
+	emp.Gender = "Male"
+	emp.Role = model.Role{Id: "005", Name: "Admin"}
 
-// 	employees := []model.Employee{}
-// 	e.Name = "Suresh"
-// 	e.Age = 34
-// 	e.Gender = "Male"
-// 	e.Role = model.Role{Id: "002", Name: "HR"}
-// 	employees = append(employees, *e)
-// 	c.JSON(http.StatusOK, employees)
+	employees = append(employees, emp)
+	c.JSON(http.StatusOK, employees)
 
-// }
+}
 
 func getTest(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
