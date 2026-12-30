@@ -91,3 +91,12 @@ func postEmployee(c *gin.Context) {
 		"Salary":      "25000",
 	})
 }
+
+func deleteEmployee(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{
+		"Name":        "Ravi",
+		"Designation": "Manager",
+		"Department":  "IT",
+		"Salary":      "25000",
+	})
+}
